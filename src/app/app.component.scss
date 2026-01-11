@@ -1,0 +1,48 @@
+@use "../styles.scss" as *;
+
+.logo-container {
+  padding: 0;
+  min-height: 100px;
+  @include dFlex();
+  background-color: rgb(78, 94, 238);
+  img {
+    width: 100%;
+  }
+}
+
+mat-toolbar,
+mat-toolbar-row {
+  min-height: 64px;
+}
+
+.mat-drawer-container {
+  height: 100vh;
+}
+
+.menu-icon {
+  cursor: pointer;
+}
+
+.router-container {
+  padding: 16px 56px;
+}
+
+.sidenav {
+  width: 300px;
+  background-color: rgb(166, 197, 238);
+  color: $darkGrey;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  li {
+    @include dFlex($jc: flex-start, $g: 4px);
+    cursor: pointer;
+    padding: 16px;
+    &:hover {
+      background-color: $lightgray;
+    }
+  }
+}

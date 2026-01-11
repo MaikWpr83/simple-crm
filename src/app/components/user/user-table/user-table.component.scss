@@ -1,0 +1,44 @@
+@use "../../../../styles.scss" as *;
+
+mat-card {
+  background-color: rgb(166, 197, 238);
+}
+
+mat-card-content {
+  padding: 0;
+  height: 80vh;
+  overflow-x: scroll;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  tr {
+    border-bottom: 1px solid $lightgray;
+    &:first-child {
+      &:hover {
+        background-color: unset;
+      }
+    }
+    &:last-child {
+      border-bottom: none;
+    }
+    &:hover {
+      background: $lightgray;
+    }
+  }
+  th {
+    color: gray;
+    text-align: start;
+    &:first-child {
+      padding-left: 16px;
+    }
+  }
+  td {
+    padding: 16px 0;
+    cursor: pointer;
+    &:first-child {
+      padding-left: 16px;
+    }
+  }
+}

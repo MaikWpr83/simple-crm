@@ -1,0 +1,42 @@
+@use "../../../../styles.scss" as *;
+
+.address-card {
+  background-color: rgb(166, 197, 238);
+  color: $stoneGrey;
+  min-height: 200px;
+}
+
+.mat-mdc-card-content {
+  padding-top: 20px;
+}
+
+.more-vert-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.user-details-header {
+  background-color: rgb(78, 94, 238);
+  min-height: 200px;
+  padding: 16px;
+  @include dFlex($jc: flex-start, $ai: flex-end);
+  img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 100%;
+  }
+}
+
+.user-details {
+  @include dFlex($g: 16px);
+}
+
+.user-details-text {
+  @include dFlex($fd: column, $ai: flex-start, $g: 4px);
+  color: #fff;
+  h2 {
+    margin: 0;
+  }
+}
