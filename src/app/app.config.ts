@@ -18,7 +18,7 @@ export const appConfig: ApplicationConfig = {
         storageBucket: 'simplecrm-9128b.firebasestorage.app',
         messagingSenderId: '384498140224',
         appId: '1:384498140224:web:d6d693f6860dab90898ba5',
-      })
+      }),
     ),
     provideFirestore(() => getFirestore()),
   ],
