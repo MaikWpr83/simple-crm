@@ -47,7 +47,10 @@ export class UserService {
   async updateUser(
     currentUser: User,
     userId: string,
-    dialogRef: MatDialogRef<DialogEditUserComponent, DialogEditAddressComponent>
+    dialogRef: MatDialogRef<
+      DialogEditUserComponent,
+      DialogEditAddressComponent
+    >,
   ) {
     this.loading.set(true);
     try {
@@ -69,15 +72,21 @@ export class UserService {
     return doc(collection(this.firestore, 'users'), userId);
   }
 
+  // ...existing code...
   subUsersCollection() {
     return onSnapshot(this.getUsersCollectionRef(), (snapshot) => {
       const usersList: User[] = [];
       snapshot.forEach((doc) => {
         const userData = doc.data();
         userData['id'] = doc.id;
+        // Timestamp zu Date konvertieren, falls vorhanden
+        if (userData['dateOfBirth'] && userData['dateOfBirth'].toDate) {
+          userData['dateOfBirth'] = userData['dateOfBirth'].toDate();
+        }
         usersList.push(new User(userData));
       });
       this.users.set(usersList);
     });
   }
+  // ...existing code...
 }

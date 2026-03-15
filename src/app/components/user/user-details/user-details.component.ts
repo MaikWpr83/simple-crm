@@ -9,11 +9,18 @@ import { User } from '../../../models/user.class';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogEditUserComponent } from '../../dialog-edit-user/dialog-edit-user.component';
 import { DialogEditAddressComponent } from '../../dialog-edit-address/dialog-edit-address.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-user-details',
   standalone: true,
-  imports: [MatCardModule, MatIconModule, MatButtonModule, MatMenuModule],
+  imports: [
+    MatCardModule,
+    MatIconModule,
+    MatButtonModule,
+    MatMenuModule,
+    CommonModule,
+  ],
   templateUrl: './user-details.component.html',
   styleUrl: './user-details.component.scss',
 })
@@ -40,7 +47,7 @@ export class UserDetailsComponent {
     const dialog = this.dialog.open(DialogEditAddressComponent);
     if (this.currentUser) {
       dialog.componentInstance.currentUser = new User(
-        this.currentUser.toJSON()
+        this.currentUser.toJSON(),
       );
       dialog.componentInstance.userId = this.userId;
     }
@@ -50,7 +57,7 @@ export class UserDetailsComponent {
     const dialog = this.dialog.open(DialogEditUserComponent);
     if (this.currentUser) {
       dialog.componentInstance.currentUser = new User(
-        this.currentUser.toJSON()
+        this.currentUser.toJSON(),
       );
       dialog.componentInstance.userId = this.userId;
     }

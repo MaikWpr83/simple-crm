@@ -9,7 +9,7 @@
     <img src="./img/profile-photo.png" />
     <div class="user-details-text">
       <h2>{{ currentUser?.firstName }} {{ currentUser?.lastName }}</h2>
-      <p>{{ currentUser?.dateOfBirth }}</p>
+      <p>{{ currentUser?.dateOfBirth | date: "dd.MM.yyyy" }}</p>
       <span>{{ currentUser?.email }}</span>
     </div>
   </div>

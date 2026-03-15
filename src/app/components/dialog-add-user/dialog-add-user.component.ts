@@ -39,7 +39,7 @@ export class DialogAddUserComponent {
       firstName: this.user.firstName,
       lastName: this.user.lastName,
       email: this.user.email,
-      dateOfBirth: this.dateOfBirth.getTime(),
+      dateOfBirth: this.dateOfBirth,
       address: this.user.address,
       city: this.user.city,
       zipCode: this.user.zipCode,
